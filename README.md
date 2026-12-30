@@ -12,8 +12,8 @@ node-dummy-api is a mock server: one JSON file becomes a REST API full of realis
 - **Complete API.** Read, create, replace and delete on [every route](#api), then filter, sort and page the lists.
 - **TypeScript types.** `npx node-dummy-api types` prints an interface for each route.
 - **Drift check.** `npx node-dummy-api check <url>` shows where the real API differs from your models, and fails a CI job when it does.
-- **Clear errors.** A mistake in the file is reported with the option it sits in.
-- **Zero setup.** Without a file, the same command serves 100 sample users.
+- **Clear errors.** `npx node-dummy-api validate` names every mistake in the file, with the option it sits in.
+- **Zero setup.** Without a file, `npx node-dummy-api` serves 100 sample users.
 
 ## Quickstart
 
@@ -37,11 +37,11 @@ node-dummy-api is a mock server: one JSON file becomes a REST API full of realis
 }
 ```
 
-**2. Start the server** next to it, then call it:
+**2. Start the server** next to it with Node.js 26 or later, then call it from another terminal:
 
 ```sh
-npx node-dummy-api                                 # needs Node.js 26 or later
-curl "http://localhost:8080/api/items?_limit=1"    # from another terminal
+npx node-dummy-api
+curl "http://localhost:8080/api/items?_limit=1"
 ```
 
 ```json
@@ -96,6 +96,7 @@ GET    /api/users?_page=2&_limit=20       # the second page of 20, or of 10 with
 ## More
 
 - **Commands and flags:** `npx node-dummy-api --help`
-- **Every option of the file:** the [JSON Schema](schemas/dummyapi.schema.json), which your editor can complete from
+- **Port, prefix, token and HTTPS:** options of the file, all in the [JSON Schema](schemas/dummyapi.schema.json), which your editor can complete from
 - **Files to start from:** the [examples](examples/README.md)
+- **Coming from 0.9.9:** the [changelog](CHANGELOG.md)
 - **Working on the code:** [CONTRIBUTING.md](CONTRIBUTING.md)
