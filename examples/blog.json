@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/agaman1792/node-dummy-api/master/schemas/dummyapi.schema.json",
+  "format_version": 1,
+  "seed": 42,
+  "api": {
+    "routes": [
+      {
+        "path": "/users",
+        "count": 10,
+        "model": {
+          "name": "{{person.fullName}}",
+          "email": "{{internet.email}}"
+        }
+      },
+      {
+        "path": "/tags",
+        "count": 8,
+        "model": {
+          "label": "{{lorem.word}}"
+        }
+      },
+      {
+        "path": "/posts",
+        "count": 40,
+        "model": {
+          "authorId": "{{ref('/users')}}",
+          "tagIds": ["{{ref('/tags')}}", 2],
+          "title": "{{lorem.sentence}}",
+          "published": "{{datatype.boolean}}"
+        }
+      },
+      {
+        "path": "/comments",
+        "count": 120,
+        "model": {
+          "postId": "{{ref('/posts')}}",
+          "authorId": "{{ref('/users')}}",
+          "text": "{{lorem.sentences(2)}}"
+        }
+      }
+    ]
+  }
+}

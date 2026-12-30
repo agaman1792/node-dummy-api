@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/agaman1792/node-dummy-api/master/schemas/dummyapi.schema.json",
+  "format_version": 1,
+  "seed": 1,
+  "server": {
+    "port": 3000,
+    "prefix": "/v1",
+    "authentication": {
+      "enabled": true,
+      "token": "local-dev-token"
+    }
+  },
+  "api": {
+    "query": {
+      "page": "page",
+      "limit": "per_page",
+      "sort": "order"
+    },
+    "routes": [
+      {
+        "path": "/orders",
+        "count": 25,
+        "model": {
+          "status": "{{helpers.arrayElement(['open', 'paid', 'shipped'])}}",
+          "total": "{{number.float(min: 5, max: 900, fractionDigits: 2)}}"
+        }
+      }
+    ]
+  }
+}

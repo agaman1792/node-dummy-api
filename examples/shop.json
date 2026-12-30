@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/agaman1792/node-dummy-api/master/schemas/dummyapi.schema.json",
+  "format_version": 1,
+  "seed": 7,
+  "api": {
+    "routes": [
+      {
+        "path": "/products",
+        "count": 50,
+        "type": "Product",
+        "model": {
+          "id": "SKU-{{string.numeric(6)}}",
+          "name": "{{commerce.productName}}",
+          "price": "{{number.float(min: 1, max: 500, fractionDigits: 2)}}",
+          "currency": "EUR",
+          "size": "{{helpers.arrayElement(['s', 'm', 'l'])}}",
+          "inStock": "{{datatype.boolean}}",
+          "tags": ["{{commerce.productAdjective}}", 3],
+          "box": {
+            "width": "{{number.int(min: 5, max: 200)}}",
+            "height": "{{number.int(min: 5, max: 200)}}",
+            "unit": "cm"
+          },
+          "addedAt": "{{date.past(refDate: '2026-01-01T00:00:00Z')}}"
+        }
+      }
+    ]
+  }
+}

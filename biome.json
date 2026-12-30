@@ -1,0 +1,60 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!package-lock.json", "!STATS.md"]
+  },
+  "formatter": {
+    "useEditorconfig": true,
+    "lineWidth": 140
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "nursery": {
+        "useConsistentHeadingLevel": "error",
+        "useSingleTopLevelHeading": "error"
+      },
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["@faker-js/**", "hono", "hono/**", "@hono/**", "@exodus/**"],
+                "message": "Only cli.ts, app.ts, server.ts and schema.ts import a library. The rest of src/, unit tests included, stays free of them."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "expand": "never"
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/cli.ts", "src/app.ts", "src/server.ts", "src/schema.ts", "test/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    }
+  ]
+}
