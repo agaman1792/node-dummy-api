@@ -24,6 +24,8 @@ A pushed `v*` tag runs `publish.yml`, which stages that version on npm:
 - npm trusts the workflow itself, so no token is stored.
 - The version is public once a maintainer approves it on npmjs.com.
 
+[RELEASES.md](RELEASES.md) has the steps of a release.
+
 Enable the commit hook once per clone with `git config --local core.hooksPath .githooks`. It runs `npm run check`, then regenerates `STATS.md` from the Git index and stages it.
 
 ## Layout
@@ -55,12 +57,14 @@ Only `cli.ts`, `app.ts`, `server.ts` and `schema.ts` import a library. The rest 
 ## Conventions
 
 - `Shape` is the one description of a model. Types, `check` and relations all read it, so a new feature extends it and adds no second description.
-- The schema is the one description of the options, their limits and their defaults. A new option goes there first, in snake_case, with its description. `schema.ts` reads the types of the server and query options from their defaults.
+- The schema is the one description of the options, their limits and their defaults. A new option goes there first, in snake_case, with its description.
+- `schema.ts` reads the types of the server and query options from the defaults in the schema.
 - A change that old configuration files cannot be read under raises `format_version`.
 - A configuration problem is an issue with a path, collected into one `ConfigError`. Report every issue you can find, never only the first.
 - TypeScript is erasable syntax only: no enums, namespaces or parameter properties. Relative imports end in `.ts`.
 - A comment gives a reason, a contract or an edge case. It never repeats the name, the schema or the README.
 - A change in behavior updates what describes it in the same commit: the README, the `--help` text or the schema.
+- A change a user would notice adds a line to `[Unreleased]` in `CHANGELOG.md`.
 - JavaScript and TypeScript use 4 spaces and 140 columns, every other file 2 spaces. Biome reads the indentation from `.editorconfig` but not the line width, so `biome.json` repeats the 140.
 - Biome lints Markdown headings and leaves Markdown formatting alone.
 - Commit subjects use gitmoji, as in `✨ Add relations with ref`.
